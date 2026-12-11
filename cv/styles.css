@@ -61,76 +61,6 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* The web résumé uses the same open editorial canvas as the portfolio. */
-.resume-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 24px;
-  align-items: center;
-  width: 100%;
-  min-height: 76px;
-  padding-inline: max(48px, calc((100% - 1120px) / 2));
-  border-bottom: 1px solid var(--line-soft);
-  background: rgba(248, 248, 246, 0.92);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-  backdrop-filter: blur(18px) saturate(1.15);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .resume-toolbar {
-    background: var(--canvas);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-.resume-toolbar a {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 520;
-  white-space: nowrap;
-  transition: color 180ms var(--ease), border-color 180ms var(--ease), background-color 180ms var(--ease), box-shadow 200ms var(--ease), transform 160ms var(--ease);
-}
-.resume-toolbar a span[aria-hidden] {
-  display: inline-block;
-  transition: transform 200ms var(--ease);
-}
-.resume-back { justify-self: start; color: var(--muted); }
-.resume-back:hover, .resume-back:focus-visible { color: var(--accent-dark); }
-.resume-back:hover span[aria-hidden], .resume-back:focus-visible span[aria-hidden] { transform: translateX(-3px); }
-.resume-versions { display: flex; gap: 26px; }
-.resume-versions a { position: relative; color: var(--muted); }
-.resume-versions a::after { position: absolute; right: 0; bottom: 5px; left: 0; height: 1.5px; transform: scaleX(0); transform-origin: left; background: var(--accent); content: ""; transition: transform 200ms var(--ease); }
-.resume-versions a[aria-current="page"] { color: var(--ink); font-weight: 580; }
-.resume-versions a:hover { color: var(--ink); }
-.resume-versions a[aria-current="page"]::after,
-.resume-versions a:hover::after { transform: scaleX(1); }
-.resume-toolbar .resume-download {
-  justify-self: end;
-  gap: 14px;
-  min-height: 42px;
-  padding: 0 18px;
-  border: 1px solid var(--ink);
-  border-radius: var(--radius-control);
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 580;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(32, 34, 31, 0.14);
-}
-.resume-toolbar .resume-download:hover,
-.resume-toolbar .resume-download:focus-visible {
-  border-color: var(--accent-dark);
-  background: var(--accent-dark);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 22px -12px rgba(135, 55, 32, 0.48);
-  transform: translateY(-1px);
-}
-.resume-toolbar .resume-download:hover span[aria-hidden] { transform: translateY(2px); }
-.resume-toolbar .resume-download:active { transform: translateY(0) scale(0.985); }
-
 .resume-document { width: var(--shell); margin-inline: auto; }
 .resume-page { display: flex; flex-direction: column; padding: 44px 0 48px; }
 .resume-page > * { flex-shrink: 0; }
@@ -218,184 +148,217 @@ h1, h2, h3 { text-wrap: balance; }
   opacity: 1;
 }
 
+/* The two editions share a web layout. Keep the two A4 sheets independent of it. */
 @media screen {
-  [id] { scroll-margin-top: 96px; }
-  .resume-print-only { display: none; }
-  .resume-contact > div { align-items: baseline; }
-  .resume-email-dd {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 10px;
-    align-items: center;
+  :root {
+    --canvas: #faf9f6;
+    --ink: #1c1c1a;
+    --ink-body: #484845;
+    --muted: #65655e;
+    --line: #deddd7;
+    --accent: #ff5b21;
+    --accent-dark: #ad3609;
+    --radius-control: 30px;
+    --radius-media: 10px;
+    --shell: min(1200px, 86%);
   }
-  .resume-copy-btn {
-    display: inline-flex;
+  html { scroll-padding-top: 100px; scrollbar-gutter: stable; }
+  body { font-feature-settings: normal; letter-spacing: -.015em; }
+  [tabindex="-1"]:focus { outline: none; }
+  .resume-mast, .resume-print-only, .resume-continued-head, .resume-page:first-child .resume-footer,
+  .resume-page:last-child .resume-footer > span:last-child, html:not(.js) .resume-copy-btn { display: none; }
+  .resume-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: center;
-    min-width: 56px;
-    min-height: 26px;
-    padding: 0 9px;
-    border: 1px solid var(--line-control);
-    border-radius: var(--radius-control);
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 12px;
+    min-height: 88px;
+    width: var(--shell);
+    margin-inline: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--canvas);
+  }
+  .resume-toolbar a, .resume-case-link {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
     font-weight: 550;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease), transform 150ms var(--ease);
+    font-size: 15px;
+    transition: color .2s, background-color .2s;
   }
-  .resume-copy-btn:hover,
-  .resume-copy-btn:focus-visible {
-    border-color: var(--accent);
-    background: var(--accent-wash);
-    color: var(--accent-dark);
+  .resume-toolbar a span, .resume-case-link span { font-size: 18px; transition: transform .24s var(--ease); }
+  .resume-back { justify-self: start; }
+  .resume-back:hover span { transform: translateX(-3px); }
+  .resume-versions { display: flex; padding: 4px; background: #eeede7; border-radius: 30px; }
+  .resume-versions a {
+    flex: auto;
+    border-radius: inherit;
+    padding-inline: 18px;
+    justify-content: center;
+    min-height: 36px;
+    color: var(--muted);
+    font-size: 14px;
   }
-  .resume-copy-btn:active { transform: scale(0.97); }
-  .resume-copy-btn.is-copied {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent-dark);
+  .resume-versions a[aria-current] { color: var(--ink); background: white; box-shadow: 0 1px 3px #201d141c; }
+  .resume-versions a:hover { color: var(--ink); }
+  .resume-toolbar .resume-download {
+    justify-self: end;
+    background: var(--ink);
+    border-radius: 30px;
+    padding-inline: 20px;
+    color: white;
+    gap: 14px;
+    font-size: 14px;
   }
-  html:not(.js) .resume-copy-btn { display: none; }
-
-  .resume-summary {
-    max-width: 68ch;
-    color: var(--ink-body);
+  .resume-download:hover { background: #3a3b36; }
+  .resume-download:hover span { transform: translateY(3px); }
+  .resume-document { padding: clamp(36px, 5vw, 72px) 0 36px; }
+  .resume-page { padding: 0; }
+  .resume-page:first-child {
+    display: grid;
+    grid-template-columns: 55% 1fr;
+    gap: 0 7%;
+    align-items: start;
   }
-  .experience-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
+  .resume-page:first-child > * { grid-column: 1 / -1; }
+  .resume-header { display: contents; }
+  .resume-header > div, .resume-page:first-child .resume-summary { grid-column: 1; }
+  .resume-name {
+    font-size: clamp(44px, 5.3vw, 76px);
+    font-weight: 610;
+    letter-spacing: -.045em;
+    margin: 0 0 14px -.04em;
   }
-  .resume-case-link {
-    display: inline-flex;
-    gap: 5px;
+  .resume-name::after { content: "."; color: var(--accent); }
+  .resume-role strong { font-size: clamp(21px, 2vw, 28px); }
+  .resume-role span { margin-top: 4px; }
+  .resume-summary { color: var(--ink-body); margin: 24px 0 0; }
+  .resume-contact {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 0;
+    align-self: center;
+  }
+  .resume-contact > div {
     align-items: center;
-    color: var(--accent-dark);
-    font-size: 13px;
-    font-weight: 560;
-    line-height: 1.4;
-    white-space: nowrap;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    transition: color 180ms var(--ease), text-decoration-color 200ms var(--ease);
+    grid-template-columns: 19% minmax(0, 1fr);
+    min-height: 52px;
+    padding-block: 4px;
+    border-bottom: 1px solid var(--line);
   }
-  .resume-case-link span[aria-hidden] {
-    display: inline-block;
-    transition: transform 200ms var(--ease);
+  .resume-contact > div:first-child { border-top: 1px solid var(--line); }
+  .resume-contact dt, .resume-contact dd { font-size: 14px; }
+  .resume-contact a { display: inline-block; padding-block: 6px; }
+  .resume-email-dd { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .resume-copy-btn {
+    min-height: 32px;
+    min-width: 62px;
+    border: 1px solid #cbc9c0;
+    background: none;
+    cursor: pointer;
+    font: 520 13px var(--sans);
   }
-  .resume-case-link:hover,
-  .resume-case-link:focus-visible {
-    color: var(--accent);
-    text-decoration-color: currentColor;
+  .resume-copy-btn:hover, .resume-copy-btn.is-copied { color: white; background: var(--ink); }
+  .impact-grid {
+    border-block: 1px solid var(--line);
+    margin: 44px 0 56px;
+    padding-block: 30px;
+    gap: 28px;
   }
-  .resume-case-link:hover span[aria-hidden],
-  .resume-case-link:focus-visible span[aria-hidden] {
-    transform: translateX(3px);
+  .impact-item strong { font-size: clamp(36px, 3.4vw, 48px); letter-spacing: -.04em; }
+  .impact-item span { font-size: 14px; }
+  .resume-section { margin-bottom: 56px; }
+  .resume-section-heading { border: 0; padding: 0; margin-bottom: 24px; }
+  .resume-section-heading h2 { font-size: clamp(30px, 3vw, 42px); letter-spacing: -.035em; }
+  .experience-item {
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 29% 1fr;
+    gap: 16px 6%;
+    padding-block: 32px;
   }
-  .experience-list li {
-    max-width: 72ch;
-    color: var(--ink-body);
+  .experience-head { display: block; grid-row: 1 / span 2; margin: 0; }
+  .experience-head h3 { font-size: 23px; gap: 8px; }
+  .experience-meta { display: flex; flex-direction: column; align-items: start; gap: 10px; margin-top: 16px; }
+  .experience-head time { font-size: 13px; }
+  .resume-case-link { color: var(--accent-dark); font-size: 14px; }
+  .resume-case-link:hover span { transform: translateX(3px); }
+  .experience-context { margin: 0; text-wrap: pretty; }
+  .experience-list li { color: var(--ink-body); padding-left: 18px; }
+  .experience-list li::before {
+    content: "";
+    top: .65em;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
   }
   .experience-list strong { color: var(--ink); }
-
-  /* Seamlessly continue Experience across page 1 and page 2 on web screens. */
-  .resume-page:first-child { padding-bottom: 0; }
   .resume-page:first-child .resume-section:last-of-type { margin-bottom: 0; }
-  .resume-page + .resume-page { padding-top: 0; }
-  .resume-page + .resume-page .resume-mast,
-  .resume-page + .resume-page .resume-continued-head,
-  .resume-page:first-child .resume-footer,
-  .resume-page:last-child .resume-footer > span:last-child { display: none; }
-  .resume-page + .resume-page .resume-section:first-of-type .experience-item:first-of-type {
-    border-top: 1px solid var(--line);
-  }
+  .skill-group dt, .fit-item h3, .resume-bottom-grid h2 { font-size: 19px; font-weight: 590; letter-spacing: -.03em; }
+  .skill-group dd, .fit-item p { color: var(--ink-body); }
+  .resume-note { padding-left: 20px; border-left: 3px solid var(--accent); color: var(--ink-body); }
+  .resume-footer { font-size: 13px; }
 }
-
-@media screen and (pointer: coarse) {
-  .resume-toolbar .resume-download,
-  .resume-versions a,
-  .resume-copy-btn,
-  .resume-case-link {
-    min-height: 44px;
-  }
-}
-
-@media screen and (max-width: 900px) {
-  :root { --shell: calc(100% - 64px); }
-  .resume-toolbar { gap: 20px; padding-inline: 32px; }
-  .resume-header { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .resume-contact { max-width: 520px; }
+@media screen and (max-width: 1100px) {
+  :root { --shell: 90%; }
+  .resume-page:first-child { grid-template-columns: 50% 1fr; gap: 0 6%; }
   .impact-grid { gap: 24px; }
-  .fit-grid { gap: 24px; }
 }
-
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 900px) {
+  .resume-toolbar { min-height: 74px; }
+  .resume-page:first-child { display: flex; flex-direction: column; align-items: stretch; }
+  .resume-header { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 0; }
+  .resume-contact { grid-area: auto; }
+  .resume-summary { font-size: 17px; }
+  .experience-item { grid-template-columns: 30% 1fr; gap: 12px 5%; }
+  .fit-grid, .resume-bottom-grid { gap: 24px; }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); margin: 32px 0 42px; }
+  .impact-item span { max-width: 32ch; }
+  .impact-item strong { margin-bottom: 6px; }
+}
+@media screen and (pointer: coarse) {
+  .resume-copy-btn, .resume-contact a, .resume-versions a { min-height: 44px; }
+  .resume-contact a { display: inline-flex; align-items: center; }
+}
+@media screen and (max-width: 700px) {
   :root { --shell: calc(100% - 40px); }
-  .resume-toolbar { position: sticky; top: 0; grid-template-columns: 1fr auto; gap: 0 12px; min-height: 0; padding: 6px 20px 2px; }
-  .resume-versions { grid-column: 1 / -1; grid-row: 2; gap: 24px; }
-  .resume-versions a { min-height: 44px; }
-  .resume-versions a::after { bottom: 6px; }
-  .resume-toolbar a { font-size: 13px; }
-  .resume-toolbar .resume-download { gap: 10px; min-height: 44px; padding-inline: 14px; }
-  .resume-page { padding-block: 28px 36px; }
-  .resume-page:first-child { padding-bottom: 0; }
-  .resume-page + .resume-page { padding-top: 0; }
-  .resume-mast { gap: 16px; align-items: flex-start; margin-bottom: 28px; }
-  .resume-edition { max-width: 140px; text-align: right; }
-  .resume-name { font-size: clamp(36px, 9.8vw, 56px); }
-  .resume-role strong { font-size: 20px; }
+  html { scroll-padding-top: 126px; }
+  .resume-toolbar { grid-template-columns: 1fr auto; gap: 12px 8px; padding-block: 10px 12px; }
+  .resume-toolbar a { font-size: 14px; }
+  .resume-versions { grid-column: 1 / -1; grid-row: 2; padding: 3px; }
+  .resume-versions a { padding-inline: 8px; }
+  .resume-toolbar .resume-download { font-size: 13px; padding-inline: 14px; gap: 8px; }
+  .resume-document { padding-top: 30px; }
+  .resume-name { font-size: clamp(38px, 10.5vw, 56px); }
+  .resume-role { gap: 0; }
   .resume-role span { font-size: 12px; }
-  .resume-contact { gap: 2px; }
-  .resume-contact > div { align-items: center; }
-  .resume-contact a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-block: 6px;
-    line-height: 1.4;
-  }
-  .resume-contact > div:last-child { padding-block: 8px; }
-  .resume-email-dd { gap: 4px 12px; }
-  .resume-copy-btn {
-    min-height: 44px;
-    min-width: 68px;
-    padding: 0 14px;
-    font-size: 13px;
-  }
+  .resume-header { gap: 20px; }
+  .resume-contact dt, .resume-contact dd { font-size: 13px; }
+  .resume-contact > div { gap: 8px; grid-template-columns: 60px minmax(0, 1fr); }
+  .resume-copy-btn { font-size: 12px; min-width: 48px; }
   .resume-summary { font-size: 16px; }
-  .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin-bottom: 36px; }
+  .impact-grid { padding-block: 24px; gap: 24px 16px; margin-block: 26px 36px; }
   .impact-item strong { font-size: 32px; }
+  .impact-item span { font-size: 13px; }
   .resume-section { margin-bottom: 32px; }
-  .resume-page:first-child .resume-section:last-of-type { margin-bottom: 0; }
-  .resume-section-heading { gap: 16px; align-items: flex-start; }
-  .resume-section-heading h2 { font-size: 24px; }
-  .resume-section-heading > span { max-width: 120px; text-align: right; }
-  .experience-head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .experience-head h3 { font-size: 19px; }
-  .experience-meta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 16px;
-  }
-  .resume-case-link {
-    min-height: 44px;
-    padding-block: 6px;
-  }
-  .experience-context { font-size: 12px; }
-  .skills-grid, .fit-grid, .resume-bottom-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .resume-footer { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 24px; }
+  .resume-section-heading { margin-bottom: 18px; gap: 12px; align-items: center; }
+  .resume-section-heading h2 { font-size: 26px; }
+  .resume-section-heading > span { max-width: 40%; text-align: right; }
+  .experience-item { display: block; padding-block: 24px; }
+  .experience-head h3 { gap: 4px; font-size: 21px; }
+  .experience-meta { margin: 4px 0; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .experience-meta time { font-size: 12px; }
+  .experience-context { margin-block: 10px 14px; }
+  .experience-list li { padding-left: 15px; }
+  .skills-grid, .fit-grid, .resume-bottom-grid { grid-template-columns: 1fr; gap: 24px; }
+  .resume-footer { align-items: start; flex-direction: column; gap: 8px; margin-top: 24px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  *, *::before, *::after { transition: none !important; }
 }
 
 /* Both HTML editions remain the sources of their two-page A4 downloads. */

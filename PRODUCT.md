@@ -42,7 +42,7 @@ B2B appears in the context of past projects and engagement terms. Historical job
 - **Pages:** home (`/`), case index (`/case/`), four case studies (`/case/edtech/`, `/case/research/`, `/case/smartway/`, `/case/support/`), two résumé pages (`/cv/`, `/cv/full-stack/`), and `/404.html`.
 - **Stack:** zero-build static HTML, CSS, and one `script.js`. No framework, bundler, or package manifest.
 - **CSP** (`vercel.json`): `default-src 'self'`, `script-src 'self'`. No inline scripts (JSON-LD blocks are fine), no third-party scripts, fonts, analytics, or embeds. Fonts and images are self-hosted.
-- `scripts/build-assets.sh` exports the résumé PDFs from `cv/` HTML and the social images from the artwork in `art/`. The six Product Engineer social masters and their ImageGen prompts are in `art/generated/product-engineer-2026-11-26/`. Update the sources before rebuilding the public exports.
+- `scripts/build-assets.sh` exports the résumé PDFs from `cv/` HTML and the social images from the artwork in `art/`. The current source boards and the locations of their illustrations are documented in `art/README.md`. Update the sources before rebuilding the public exports.
 - **Language:** English only.
 - **Facts discipline:**
   - Every claim on the site must match the CV.
@@ -51,7 +51,21 @@ B2B appears in the context of past projects and engagement terms. Historical job
   - The "6 years" figure, the time zone (UTC+4), and the availability status are hardcoded and need periodic re-checking.
 - The shared identity is “Product Engineer”. The role-specific résumé remains available as “Full-stack Engineer”. Other public labels include “case study” and “Résumé”. The account names are `danilaigoshin` on GitHub and `developer-danila` on LinkedIn.
 
-## Brand Commitments
+## Website design
+
+The December 2026 redesign uses a warm off-white background, ink typography, and orange accents. The local Inter variable font is shared with the résumé. The D/I monogram in `public/favicon.svg` remains the favicon, footer mark, and print identity. The header pairs the name with Danila’s portrait.
+
+- The sticky header links to Work, Experience, About, Résumé, and Get in touch. On small screens the résumé stays visible next to the menu control.
+- The introduction shows the role, openness to remote work, location, time zone, years of experience, and core technologies. View work jumps to the projects. Download résumé serves the Product Engineer PDF.
+- The computer illustration opens the 47-second intro. Watch intro in About opens the same video. The still is also part of the home link preview.
+- Selected work presents the four products as a grid or a compact list. The chosen view lasts for the browser tab. Each project opens its case study. The expand control opens the screenshot gallery.
+- Experience lists all five engagements, including the two periods at Smartway and the solo Germo-S build. The About section covers the technical stack, languages, and education.
+- The shared contact section has the engagement terms, email and copy control, both named résumé downloads, LinkedIn, and GitHub.
+- Both résumé pages share `cv/styles.css`. Their print layout remains two A4 pages per edition. Run `scripts/build-assets.sh --resumes-only` after print or text changes to refresh the downloads and the legacy Product-edition alias.
+
+The voice is first-person, plain, and factual. Published outcomes describe the specific work measured. Build duration for Smart Online Institute refers to the first release. Morizo Digital has no numerical impact claim.
+
+## Previous design references (November 2026)
 
 - Name and mark: Danila Igoshin, "D/I". The owner selected `output/imagegen/logos-2026-11-04/refined-01-precision-d-i.png`: monochrome lettering with straight horizontal I terminals. Its production vector is `public/favicon.svg`, shared by website headers and browser icons. Derive the Apple touch icon with `scripts/build-assets.sh --icon-only`.
 - All buttons and button-like controls use the same subtle 3px corner radius, including image and video close buttons, screenshot zoom controls, and résumé actions.

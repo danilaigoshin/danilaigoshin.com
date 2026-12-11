@@ -2,8 +2,6 @@
   "use strict";
 
   const initializeEnhancements = () => {
-    // Switch to the scripted layout first (the mobile nav leaves the header
-    // for its drawer), so every measurement below sees the final geometry.
     document.documentElement.classList.add("js");
 
     const header = document.querySelector("[data-header]");
@@ -35,37 +33,9 @@
       if (restoreFocus) window.requestAnimationFrame(() => menuButton?.focus({ preventScroll: true }));
     };
 
-    // Reveal management (defined early so anchor jumps can settle targets immediately)
-    const settleReveal = (item) => {
-      item.classList.remove("will-reveal", "is-visible");
-      item.style.removeProperty("--reveal-delay");
-    };
-
-    const revealImmediately = (root) => {
-      if (!root) return;
-      if (root.classList?.contains("will-reveal")) settleReveal(root);
-      root.querySelectorAll?.(".will-reveal").forEach(settleReveal);
-    };
-
-    const revealByHash = (hash) => {
-      if (!hash?.startsWith("#") || hash.length === 1) return null;
-      let targetId = hash.slice(1);
-      try {
-        targetId = decodeURIComponent(targetId);
-      } catch (_error) {
-        // Keep the raw fragment if it contains malformed escape sequences.
-      }
-      const target = document.getElementById(targetId);
-      if (target) {
-        revealImmediately(target);
-        const parentSection = target.closest("[data-section], section");
-        if (parentSection) revealImmediately(parentSection);
-      }
-      return target;
-    };
-
     const focusSection = (link) => {
-      const target = revealByHash(link.getAttribute("href"));
+      if (!link.hash || !link.getAttribute("href").startsWith("#")) return;
+      const target = document.getElementById(link.hash.slice(1));
       if (!target) return;
 
       window.requestAnimationFrame(() => {
@@ -165,48 +135,15 @@
       });
     }
 
-    // Scroll-dependent UI uses IntersectionObserver rather than a continuous
-    // scroll listener. The progress bar uses CSS animation-timeline: scroll().
     const hasObserver = "IntersectionObserver" in window;
-
-    let syncHeaderScrolled = () => {};
     if (header && hasObserver) {
-      const headerShell = header.querySelector(".nav-shell");
       const topMarker = document.createElement("div");
       topMarker.className = "scroll-sentinel";
       topMarker.setAttribute("aria-hidden", "true");
       document.body.prepend(topMarker);
-
-      syncHeaderScrolled = () => {
-        const scrolled = window.scrollY >= (topMarker.offsetHeight || header.offsetHeight || 80);
-        header.classList.toggle("is-scrolled", scrolled);
-      };
-
-      const syncHeaderGeometry = () => {
-        if (!headerShell) return;
-        const headerHeight = header.offsetHeight || 80;
-        header.style.setProperty("--header-content-width", `${headerShell.getBoundingClientRect().width}px`);
-        header.style.setProperty("--header-viewport-width", `${header.getBoundingClientRect().width}px`);
-        header.style.setProperty("--header-base-height", `${headerHeight}px`);
-        topMarker.style.height = `${headerHeight}px`;
-        syncHeaderScrolled();
-      };
-      syncHeaderGeometry();
-      if ("ResizeObserver" in window) {
-        const headerGeometryObserver = new ResizeObserver(syncHeaderGeometry);
-        headerGeometryObserver.observe(header);
-        if (headerShell) headerGeometryObserver.observe(headerShell);
-      } else {
-        window.addEventListener("resize", syncHeaderGeometry, { passive: true });
-      }
-
-      new IntersectionObserver((entries) => {
-        const latest = entries[entries.length - 1];
-        if (!latest) return;
-        header.classList.toggle("is-scrolled", !latest.isIntersecting && latest.boundingClientRect.top < 0);
+      new IntersectionObserver(([entry]) => {
+        header.classList.toggle("is-scrolled", !entry.isIntersecting);
       }).observe(topMarker);
-
-      syncHeaderScrolled();
     }
 
     // Active section scrollspy (in-page hash links only — preserves cross-page active nav items)
@@ -221,7 +158,7 @@
       if (!sections.length || !hashNavLinks.length) return;
 
       const activationLine = getActivationLine();
-      let activeSection = sections[0];
+      let activeSection;
       for (const section of sections) {
         if (section.getBoundingClientRect().top > activationLine + 1) break;
         activeSection = section;
@@ -232,8 +169,8 @@
         activeSection = sections[sections.length - 1];
       }
 
-      if (activeSection.id === activeSectionId) return;
-      activeSectionId = activeSection.id;
+      if (activeSection?.id === activeSectionId) return;
+      activeSectionId = activeSection?.id;
       hashNavLinks.forEach((link) => {
         const isActive = link.getAttribute("href") === `#${activeSectionId}`;
         link.classList.toggle("is-active", isActive);
@@ -265,122 +202,58 @@
       }).observe(endMarker);
     }
 
-    // Snappy, never-stuck scroll reveals
-    const revealItems = Array.from(document.querySelectorAll(".reveal"));
-    let revealObserver;
-    const triggerReveal = (item, delayMs = 0) => {
-      revealObserver?.unobserve(item);
-      if (!item.classList.contains("will-reveal")) return;
-      item.style.setProperty("--reveal-delay", `${delayMs}ms`);
-      item.classList.add("is-visible");
-      const fallbackTimer = window.setTimeout(() => settleReveal(item), 680 + delayMs);
-      item.addEventListener(
-        "transitionend",
-        function onEnd(event) {
-          if (event.target !== item || event.propertyName !== "transform") return;
-          item.removeEventListener("transitionend", onEnd);
-          window.clearTimeout(fallbackTimer);
-          settleReveal(item);
-        },
-      );
-    };
-
-    const sweepVisibleReveals = () => {
-      const limit = window.innerHeight + 60;
-      document.querySelectorAll(".will-reveal").forEach((item) => {
-        if (item.getBoundingClientRect().top <= limit) {
-          triggerReveal(item, 0);
-        }
+    if (sections.length && hashNavLinks.length) {
+      window.addEventListener("resize", () => {
+        observeSections();
+        updateActiveSection();
       });
-    };
-
-    if (hasObserver && !reducedMotion.matches && revealItems.length) {
-      revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries
-            .filter((entry) => entry.isIntersecting)
-            .forEach((entry, index) => {
-              triggerReveal(entry.target, Math.min(index, 3) * 50);
-            });
-        },
-        { rootMargin: "0px 0px 48px 0px", threshold: 0.01 },
-      );
-
-      const fold = window.innerHeight;
-      revealItems.forEach((item) => {
-        if (item.getBoundingClientRect().top < fold) return;
-        item.classList.add("will-reveal");
-        revealObserver.observe(item);
-      });
-
-      if (window.location.hash) {
-        revealByHash(window.location.hash);
-      }
+      window.addEventListener("scrollend", updateActiveSection);
+      window.addEventListener("pageshow", updateActiveSection);
+      updateActiveSection();
     }
 
-    const handleReducedMotionChange = () => {
-      if (!reducedMotion.matches) return;
-      revealObserver?.disconnect();
-      document.querySelectorAll(".will-reveal").forEach(settleReveal);
-    };
-    if (reducedMotion.addEventListener) {
-      reducedMotion.addEventListener("change", handleReducedMotionChange);
-    } else if (reducedMotion.addListener) {
-      reducedMotion.addListener(handleReducedMotionChange);
+    // Keep the chosen layout when returning from a case study in this tab.
+    const viewSwitch = document.querySelector(".view-switch");
+    const projects = document.getElementById("projects");
+    if (viewSwitch && projects) {
+      const buttons = viewSwitch.querySelectorAll("[data-view]");
+      const setProjectView = (view) => {
+        projects.classList.toggle("is-list", view === "list");
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.view === view));
+        });
+      };
+
+      try {
+        if (sessionStorage.getItem("projectView") === "list") setProjectView("list");
+      } catch {
+        // Storage can be disabled. The HTML defaults to grid view.
+      }
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const view = button.dataset.view;
+          setProjectView(view);
+          try {
+            sessionStorage.setItem("projectView", view);
+          } catch {
+            // The layout remains usable for this visit.
+          }
+        });
+      });
+      viewSwitch.hidden = false;
     }
 
-    // Also handle in-page hash links outside the mobile nav (e.g. "View work ↓" & case TOC)
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      if (link.closest("[data-nav]")) return;
-      link.addEventListener("click", () => {
-        revealByHash(link.getAttribute("href"));
+    const localTime = document.querySelector("[data-local-time]");
+    if (localTime) {
+      const clock = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Yerevan", hour: "2-digit", minute: "2-digit",
       });
-    });
-
-    const onScrollSettle = () => {
-      syncHeaderScrolled();
-      updateActiveSection();
-      sweepVisibleReveals();
-    };
-
-    if (header || (sections.length && hashNavLinks.length) || revealItems.length) {
-      let resizePending = false;
-      window.addEventListener(
-        "resize",
-        () => {
-          if (resizePending) return;
-          resizePending = true;
-          window.requestAnimationFrame(() => {
-            resizePending = false;
-            observeSections();
-            onScrollSettle();
-          });
-        },
-        { passive: true },
-      );
-
-      if ("onscrollend" in window) {
-        window.addEventListener("scrollend", onScrollSettle, { passive: true });
-      } else {
-        let scrollSettleTimer;
-        window.addEventListener(
-          "scroll",
-          () => {
-            window.clearTimeout(scrollSettleTimer);
-            scrollSettleTimer = window.setTimeout(onScrollSettle, 120);
-          },
-          { passive: true },
-        );
-      }
-
-      window.addEventListener("pageshow", onScrollSettle);
-
-      window.addEventListener("hashchange", () => {
-        revealByHash(window.location.hash);
-        onScrollSettle();
-      });
-
-      updateActiveSection();
+      const updateTime = () => {
+        localTime.textContent = clock.format(new Date()) + " UTC+4";
+      };
+      updateTime();
+      window.setInterval(updateTime, 15000);
+      window.addEventListener("pageshow", updateTime);
     }
 
     // Project image lightbox with optional gallery navigation on multi-project pages

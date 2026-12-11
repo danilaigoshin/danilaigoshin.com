@@ -1,15 +1,14 @@
 # Social image sources
 
-The HTML files in this directory are export boards, not public landing pages.
-The current social artwork was generated with the built-in imagegen tool to
-match the November 2026 portfolio UI: warm white, ink, terracotta, the canonical
-D/I mark, and large editorial typography.
+These HTML boards export images at the sizes used for link previews and social profiles.
+The portfolio preview uses the same local font, portrait, and computer artwork as the homepage.
+The computer was created with built-in ImageGen. Its prompt is in
+`generated/portfolio-2026-12-12/prompt.txt`. The two JPEG sizes live in `public/`.
 
-The six Product Engineer masters and their ImageGen prompts live in
+The November 2026 masters and prompts for the other boards are in
 `generated/product-engineer-2026-11-26/`.
-The profile headline and About text for LinkedIn are in `linkedin-profile.txt`.
-When updating artwork, point its board at the selected master. Rebuilding requires
-no image API or generation call.
+The LinkedIn headline and About text are in `linkedin-profile.txt`.
+Rebuilding the boards uses the local assets and needs no image generation service.
 
 - `app-icon.html` renders `public/favicon.svg` into the 180x180 `public/apple-touch-icon.png`. Run `scripts/build-assets.sh --icon-only` to rebuild just the icon.
 - `og-image.html` produces `public/og-image-v2.png` and its identical `public/og-image.png` alias at 2400x1260.

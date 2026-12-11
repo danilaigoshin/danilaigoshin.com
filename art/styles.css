@@ -1,5 +1,3 @@
-/* Raster masters are generated with imagegen; these boards only export them
-   at the exact public asset sizes. Prompts live beside the masters. */
 * {
   box-sizing: border-box;
 }
@@ -44,3 +42,36 @@ body {
   border: 1px solid #d8dad4;
   border-radius: 8px;
 }
+
+/* The portfolio card uses the same local font, portrait and computer as the page. */
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 100 900;
+  src: url("../public/fonts/InterVariable.woff2") format("woff2");
+}
+.portfolio-card {
+  padding: 0 72px;
+  background: #faf9f6;
+  color: #1c1c1a;
+  font: 600 30px "Inter Variable", sans-serif;
+  letter-spacing: -.035em;
+}
+.portfolio-card header, .portfolio-card section {
+  display: flex;
+  align-items: center;
+}
+.portfolio-card header { height: 136px; gap: 18px; border-bottom: 2px solid #deddd7; }
+.portfolio-card .portrait { display: flex; border-radius: 50%; overflow: hidden; }
+.portfolio-card .portrait img { transform: scale(1.38); transform-origin: 50% 35%; }
+.portfolio-card .domain { margin-left: auto; font-size: 24px; font-weight: 500; color: #484845; }
+.portfolio-card section { height: calc(100% - 136px); padding-bottom: 12px; }
+.portfolio-card h1 {
+  margin: 0 0 36px -.055em;
+  font-size: 115px;
+  font-weight: 620;
+  line-height: .96;
+  letter-spacing: -.04em;
+}
+.portfolio-card h1 span { color: #ff5b21; }
+.portfolio-card p { margin: 0; color: #484845; font-size: 29px; font-weight: 480; }
+.portfolio-card .computer { width: 580px; height: auto; margin: 0 -38px 0 auto; mix-blend-mode: multiply; filter: contrast(1.025); }
