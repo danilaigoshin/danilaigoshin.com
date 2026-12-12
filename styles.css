@@ -365,9 +365,8 @@ button {
 .contact-links a:hover .icon { transform: translate(2px, -2px); }
 .contact-links a[download]:hover .icon { transform: translateY(2px); }
 .footer { min-height: 96px; gap: 10px; font-size: 14px; }
-.footer p { color: #c1c1bb; gap: .3em; }
-.footer img { margin-right: 8px; }
-.footer a { min-height: 44px; }
+.footer p { color: #c1c1bb; flex-wrap: wrap; gap: 6px 12px; }
+.footer a { flex: none; min-height: 44px; }
 .footer a:hover .icon { transform: translateX(3px); }
 
 @media (max-width: 1100px) {
@@ -473,7 +472,8 @@ button {
   .contact-email-row a { font-size: clamp(19px, 6.2vw, 30px); }
   .contact-email-row { margin-top: 22px; }
   .contact-links a { min-height: 56px; }
-  .footer { font-size: 13px; min-height: 78px; }
+  .footer { font-size: 13px; min-height: 78px; padding-block: 12px; }
+  .footer img { width: 68px; }
 }
 @media (max-width: 380px) {
   :root { --shell: calc(100% - 32px); }
@@ -483,7 +483,6 @@ button {
   .js .menu-toggle { margin-left: 6px; }
   .button { padding-inline: 13px; font-size: 13px; gap: 7px; }
   .button-row { gap: 7px; }
-  .footer img { display: none; }
 }
 
 /* ==========================================================================

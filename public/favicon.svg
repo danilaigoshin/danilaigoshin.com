@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <title>Danila Igoshin D/I monogram</title>
-  <rect width="64" height="64" rx="4.5" fill="#20221f"/>
-  <g fill="#f8f8f6">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.6 20h7.1C22.4 20 26.8 24.4 26.8 32s-4.4 12-11.1 12H8.6V20Zm4.6 4.4v15.2h2.7c4.2 0 6.2-2.6 6.2-7.6s-2-7.6-6.2-7.6h-2.7Z"/>
-    <path d="M35.8 19h3.7l-8.2 26h-3.7l8.2-26Z"/>
-    <path d="M43.8 20h11.6v4.4h-3.5v15.2h3.5V44H43.8v-4.4h3.5V24.4h-3.5V20Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Danila Igoshin • Slash</title>
+  <rect width="64" height="64" rx="14" fill="#c93b07"/>
+  <rect width="64" height="58" rx="14" fill="#ff5b21"/>
+  <path fill="#fff5df" d="M33 11h11L31 47H20Z"/>
 </svg>

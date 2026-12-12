@@ -53,7 +53,7 @@ B2B appears in the context of past projects and engagement terms. Historical job
 
 ## Website design
 
-The December 2026 redesign uses a warm off-white background, ink typography, and orange accents. The local Inter variable font is shared with the résumé. The D/I monogram in `public/favicon.svg` remains the favicon, footer mark, and print identity. The header pairs the name with Danila’s portrait.
+The December 2026 redesign uses a warm off-white background, ink typography, and orange accents. The local Inter variable font is shared with the résumé. The header pairs the name with Danila’s portrait. The site footers and printed résumés use the three D/I keys in `public/di-keys.svg`. The orange slash key in `public/favicon.svg` serves as the browser icon. Run `scripts/build-assets.sh --icon-only` to rebuild the Apple touch icon.
 
 - The sticky header links to Work, Experience, About, Résumé, and Get in touch. On small screens the résumé stays visible next to the menu control.
 - The introduction shows the role, openness to remote work, location, time zone, years of experience, and core technologies. View work jumps to the projects. Download résumé serves the Product Engineer PDF.
@@ -65,13 +65,13 @@ The December 2026 redesign uses a warm off-white background, ink typography, and
 - Experience lists all five engagements, including the two periods at Smartway and the solo Germo-S build. The About section covers the technical stack, languages, and education.
 - The shared contact section has the engagement terms, email and copy control, both named résumé downloads, LinkedIn, and GitHub.
 - Both résumé pages use the site styles on screen and share `cv/styles.css`. The header switches roles and downloads the active edition. The typewriter downloads the same file. Each result links to the relevant job. Each edition has its own social preview.
-- Both PDFs contain two A4 pages. The print styles show full contact addresses, absolute case study links, and the D/I monogram. Run `scripts/build-assets.sh --resumes-only` after print or text changes to refresh the downloads and the legacy Product-edition alias.
+- Both PDFs contain two A4 pages. The print styles show full contact addresses, absolute case study links, and the D/I keys on page two. Run `scripts/build-assets.sh --resumes-only` after print or text changes to refresh the downloads and the legacy Product-edition alias.
 
 The voice is first-person, plain, and factual. Published outcomes describe the specific work measured. Build duration for Smart Online Institute refers to the first release. Morizo Digital has no numerical impact claim.
 
 ## Previous design references (November 2026)
 
-- Name and mark: Danila Igoshin, "D/I". The owner selected `output/imagegen/logos-2026-11-04/refined-01-precision-d-i.png`: monochrome lettering with straight horizontal I terminals. Its production vector is `public/favicon.svg`, shared by website headers and browser icons. Derive the Apple touch icon with `scripts/build-assets.sh --icon-only`.
+- The November header and browser icon used the monochrome D/I lettering with straight horizontal I terminals from `output/imagegen/logos-2026-11-04/refined-01-precision-d-i.png`.
 - All buttons and button-like controls use the same subtle 3px corner radius, including image and video close buttons, screenshot zoom controls, and résumé actions.
 - The header starts full width without a bottom divider, then becomes a centered floating panel after scrolling past its original height: 8px panel corners, a thin border and soft shadow, and compact D/I mark and name. Keep the floating panel's shadow and the rule above the hero metrics. The navigation order is Work, Experience, About, Résumé, Email. Résumé is a text link; Email is an outlined mailto action. Preserve the header's layout footprint during this transition and the full-screen mobile navigation.
 - “Product Engineer” sits above the two-line hero headline “From zero to production.” The final line has a short terracotta dash and an indent. The core technologies sit below the heading. Display type is capped at 86.4px with a 1.03 line height. On mobile, the identity, description, actions, and results follow the heading.
