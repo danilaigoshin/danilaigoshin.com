@@ -1,6 +1,140 @@
 (function () {
   "use strict";
 
+  // The projector artwork provides the rims, fixed axles and casing. Each reel
+  // has its own tilted plane. Only the five openings turn under the studio light.
+  const makeReelRenderer = (canvas) => {
+    const scene = canvas.getContext("2d");
+    if (!scene?.createConicGradient || !window.Path2D || !window.DOMMatrix) return null;
+
+    const face = document.createElement("canvas");
+    face.width = face.height = 432;
+    const ctx = face.getContext("2d");
+    ctx.translate(216, 216);
+    const aperture = new Path2D(
+      "M -40 -189 Q 0 -198 40 -189 C 66 -183 74 -163 62 -139 " +
+      "L 23 -79 Q 0 -47 -23 -79 L -62 -139 C -74 -163 -66 -183 -40 -189 Z"
+    );
+    const holes = new Path2D();
+    for (let i = 0; i < 5; i++) holes.addPath(aperture, new DOMMatrix().rotate(i * 72));
+
+    // Bake the brushed aluminium and wound film once, at the source resolution.
+    const material = (colors, spacing, contrast) => {
+      const surface = face.cloneNode();
+      const brush = surface.getContext("2d");
+      const light = brush.createConicGradient(-Math.PI / 2, 216, 216);
+      colors.forEach((color, i) => light.addColorStop(i / (colors.length - 1), color));
+      brush.fillStyle = light;
+      brush.fillRect(0, 0, 432, 432);
+      for (let r = 40; r < 216; r += spacing) {
+        const grain = Math.sin(r * r * 9.3);
+        brush.globalAlpha = contrast * grain * grain;
+        brush.strokeStyle = grain < .6 ? "#160e08" : "#f4dcc1";
+        brush.beginPath();
+        brush.arc(216, 216, r, 0, 2 * Math.PI);
+        brush.stroke();
+      }
+      return surface;
+    };
+    const metal = material(["#dbd2cb", "#c5bbb2", "#b6aaa0", "#bdb2a9", "#d4cac1", "#efe8e1",
+      "#c9c0b9", "#b1a59b", "#ada197", "#c4bab2", "#c7bbb0", "#f7f2ef", "#dbd2cb"], .85, .045);
+    const film = material(["#39281d", "#25190f", "#302115", "#22160e", "#37271c", "#39281d"], 1.5, .15);
+    const edge = ctx.createRadialGradient(16, 0, 0, 0, 0, 216);
+    edge.addColorStop(.195, "transparent");
+    edge.addColorStop(.25, "black");
+    edge.addColorStop(.93, "black");
+    edge.addColorStop(1, "transparent");
+
+    const reel = (x, y, rx, ry, tilt, angle) => {
+      ctx.save();
+      ctx.drawImage(metal, -216, -216);
+      ctx.save();
+      ctx.translate(1, 2);
+      ctx.rotate(angle);
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = "#fff7eb";
+      ctx.stroke(holes);
+      ctx.restore();
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.clip(holes);
+      ctx.rotate(-angle);
+      ctx.drawImage(film, -216, -216);
+      ctx.translate(-3, 4);
+      ctx.rotate(angle);
+      ctx.lineWidth = 17;
+      ctx.strokeStyle = "#13090440";
+      ctx.stroke(holes);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#0009";
+      ctx.stroke(holes);
+      ctx.restore();
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.fillStyle = edge;
+      ctx.fillRect(-216, -216, 432, 432);
+      ctx.restore();
+      scene.setTransform(rx / 216, 0, tilt / 216, ry / 216, x, y);
+      scene.drawImage(face, -216, -216);
+    };
+    return (travel) => {
+      scene.resetTransform();
+      scene.clearRect(0, 0, canvas.width, canvas.height);
+      // Same linear feed, different winding radii. Coordinates match the 1536px still.
+      reel(701, 227, 177, 216, 4, .105 - travel / 187);
+      reel(1156, 334, 142, 193, 5, .105 - travel / 165);
+    };
+  };
+
+  const setupProjector = (canvas, reducedMotion) => {
+    const trigger = canvas.closest("a");
+    let render, frame, lastTime;
+    let travel = 0;
+    let speed = 0;
+    let visible = true;
+    let hovered = false;
+    let powered = false;
+
+    const tick = (time) => {
+      const dt = Math.max(0, Math.min((time - lastTime) / 1000, .05));
+      lastTime = time;
+      // A quick motor start and a longer coast, independent of display refresh rate.
+      const target = powered ? 135 : 0;
+      speed += (target - speed) * (1 - Math.exp(-dt / (powered ? .12 : .24)));
+      travel += speed * dt;
+      render(travel);
+      frame = powered || speed > 1 ? requestAnimationFrame(tick) : null;
+    };
+    const sync = () => {
+      powered = hovered || trigger.matches(":focus-visible");
+      if (!visible || document.hidden || reducedMotion.matches || document.querySelector("dialog[open]")) {
+        cancelAnimationFrame(frame);
+        frame = null;
+        speed = 0;
+      } else if (powered && !frame) {
+        render ??= makeReelRenderer(canvas);
+        if (!render) return;
+        canvas.classList.add("is-ready");
+        lastTime = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    trigger.addEventListener("pointerenter", (event) => {
+      hovered = event.pointerType !== "touch";
+      sync();
+    });
+    trigger.addEventListener("pointerleave", () => { hovered = false; sync(); });
+    trigger.addEventListener("focus", sync);
+    trigger.addEventListener("blur", sync);
+    document.addEventListener("visibilitychange", sync);
+    reducedMotion.addEventListener?.("change", sync);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(trigger);
+    }
+  };
+
   const initializeEnhancements = () => {
     document.documentElement.classList.add("js");
 
@@ -12,6 +146,8 @@
     const allNavLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
     const hashNavLinks = allNavLinks.filter((link) => link.getAttribute("href")?.startsWith("#"));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reels = document.querySelector(".hero-art .reels");
+    if (reels) setupProjector(reels, reducedMotion);
     const menuBackground = Array.from(
       document.querySelectorAll("body > .skip-link, main, body > .page-finale, body > footer, .header-resume"),
     );
@@ -241,6 +377,27 @@
         });
       });
       viewSwitch.hidden = false;
+    }
+
+    // Animate only on first entry from below. Content stays visible by default,
+    // including on deep links, in print and when scripts are unavailable.
+    if (hasObserver && !reducedMotion.matches) {
+      const onEnter = new IntersectionObserver((entries, observer) => {
+        for (const { isIntersecting, target, boundingClientRect } of entries) {
+          if (!isIntersecting) continue;
+          observer.unobserve(target);
+          if (reducedMotion.matches || boundingClientRect.top < window.innerHeight * .55) continue;
+          target.classList.add("is-entering");
+          target.addEventListener("animationend", () => target.classList.remove("is-entering"), { once: true });
+        }
+      }, { rootMargin: "0px 0px 12px" });
+      document.querySelectorAll(
+        ".section-head, .project, .timeline li, .about, .contact-intro, .contact-links, " +
+        ".case-directory li, .case-outcomes, .case-decision, .case-next, " +
+        ".experience-item, .skill-group, .resume-details"
+      ).forEach((item) => {
+        if (item.getBoundingClientRect().top >= window.innerHeight) onEnter.observe(item);
+      });
     }
 
     const localTime = document.querySelector("[data-local-time]");

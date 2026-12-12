@@ -38,7 +38,4 @@
     <ellipse cx="12" cy="12" rx="4.3" ry="9.5"/>
     <path d="M3 12h18"/>
   </symbol>
-  <symbol id="smile" viewBox="0 0 32 26">
-    <path fill="currentColor" stroke="none" d="M8 1h4v8H8zM20 1h4v8h-4zM1 12h4v4h4v3h5v2h4v-2h5v-3h4v-4h4v6h-3v3h-4v3h-5v2h-6v-2H8v-3H4v-3H1z"/>
-  </symbol>
 </svg>

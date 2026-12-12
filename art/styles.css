@@ -43,7 +43,7 @@ body {
   border-radius: 8px;
 }
 
-/* The portfolio card uses the same local font, portrait and computer as the page. */
+/* Social previews use the typography, portrait and illustrations from the site. */
 @font-face {
   font-family: "Inter Variable";
   font-weight: 100 900;
@@ -74,4 +74,13 @@ body {
 }
 .portfolio-card h1 span { color: #ff5b21; }
 .portfolio-card p { margin: 0; color: #484845; font-size: 29px; font-weight: 480; }
-.portfolio-card .computer { width: 580px; height: auto; margin: 0 -38px 0 auto; mix-blend-mode: multiply; filter: contrast(1.025); }
+.portfolio-card .projector { width: 622px; height: auto; margin: 0 -35px 0 auto; mix-blend-mode: multiply; filter: contrast(1.03); }
+.resume-card h1 { font-size: 105px; white-space: nowrap; }
+.resume-card .typewriter {
+  width: 593px;
+  height: auto;
+  margin: 0 -18px 0 auto;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03);
+  mask-image: linear-gradient(black 98.8%, transparent);
+}

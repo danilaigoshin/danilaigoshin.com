@@ -18,11 +18,11 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://danilaigoshin.com/" />
-    <meta property="og:image" content="https://danilaigoshin.com/public/og-image-v2.png?v=20261212" />
+    <meta property="og:image" content="https://danilaigoshin.com/public/og-image-v2.png?v=20261212-film" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
-    <meta property="og:image:alt" content="Danila Igoshin, Product Engineer. React, TypeScript, and Node.js. A vintage desktop computer displays an orange pixel smile." />
+    <meta property="og:image:alt" content="Danila Igoshin, Product Engineer. React, TypeScript, and Node.js. A vintage film projector with an orange play button." />
     <meta name="twitter:card" content="summary_large_image" />
 
     <title>Danila Igoshin — Product Engineer</title>
@@ -30,9 +30,9 @@
     <link rel="icon" href="public/favicon.svg?v=20261119-di-optical" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="public/apple-touch-icon.png?v=20261119-di-optical" />
     <link rel="preload" href="public/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=20261212" />
-    <link rel="stylesheet" href="/home.css?v=20261212" />
-    <script src="/script.js?v=20261212" defer data-enhancements></script>
+    <link rel="stylesheet" href="/styles.css?v=20261212-motion" />
+    <link rel="stylesheet" href="/home.css?v=20261212-motion" />
+    <script src="/script.js?v=20261212-motion" defer data-enhancements></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -124,14 +124,23 @@
           </div>
         </div>
 
-        <a class="hero-art" href="/public/video/intro-1080.mp4?v=20261126-mentoring" data-intro-open aria-label="Play intro video, 47 seconds">
-          <img class="computer" src="/public/studio-computer.jpg" srcset="/public/studio-computer-768.jpg 768w, /public/studio-computer.jpg 1536w"
-            sizes="(max-width: 700px) 96vw, (max-width: 1340px) 51vw, 680px" alt="" width="1536" height="1024" fetchpriority="high" />
-          <svg class="screen" viewBox="0 0 1536 1024" fill="none" aria-hidden="true">
-            <path fill="#19130f" d="M578 142Q616 119 781 134Q923 141 938 175Q960 221 943 416Q939 476 903 479Q730 491 583 452Q542 445 545 372L550 209Q553 161 578 142Z"/>
-            <g transform="translate(754 302) rotate(4)" fill="#ff8828">
-              <path d="M-36-85h18v10H0v10h18v10h18v10h18v20H36v10H18v10H0V5h-18v10h-18Z"/>
-              <text y="84" text-anchor="middle" font-family="monospace" font-size="46" font-weight="600">0:47</text>
+        <a class="hero-art" href="/public/video/intro-1080.mp4?v=20261126-mentoring" data-intro-open aria-label="Play intro video 0:47">
+          <img class="projector" src="/public/studio-projector.jpg" srcset="/public/studio-projector-768.jpg 768w, /public/studio-projector.jpg 1536w"
+            sizes="(max-width: 700px) min(96vw, 460px), (max-width: 1340px) 51vw, 680px" alt="" width="1536" height="1024" fetchpriority="high" />
+          <canvas class="reels" width="1536" height="536" aria-hidden="true"></canvas>
+          <svg class="film-counter" viewBox="0 0 1536 1024" aria-hidden="true">
+            <defs>
+              <linearGradient id="counter-glass" x2="0" y2="1">
+                <stop stop-color="#16120e"/>
+                <stop offset=".48" stop-color="#44382c"/>
+                <stop offset=".5" stop-color="#31281e"/>
+                <stop offset="1" stop-color="#211c16"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(860 622) skewY(-4)">
+              <rect y="2" width="146" height="55" rx="8" fill="#836c51" stroke="#fff4e0" stroke-width="2"/>
+              <rect x="4" y="6" width="138" height="48" rx="5" fill="url(#counter-glass)"/>
+              <text x="74" y="44" text-anchor="middle" fill="#ffbf77">0:47</text>
             </g>
           </svg>
           <span class="intro-note" aria-hidden="true">
@@ -141,8 +150,9 @@
               <path d="M27 8l-1 18m-4-16C37 1 52 10 25 18M45 3c-3 15-6 28 1 21M60 14c-5-7-14 7-10 10 4 3 10-10 10-10-2 10 0 13 3 9M68 13q-2 21 9 2c-2 10-2 21-9 21-8-1-3-7 11-11"/>
               <path d="M89 14q-4 14 0 11M90 7l.5-1M95 14l-1 10q8-19 10-7c0 3-1 9 3 7M116 6c-4 13-7 25 0 18M109 14l12-2M123 13l-1 10c1-5 5-13 9-11M141 12c-6-3-14 12-7 12 7 0 12-11 5-12"/>
             </svg>
-            <svg class="note-arrow" viewBox="0 0 88 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 2C8 27 33 44 47 30c11-12-9-18-10-2C36 49 67 56 84 51m-12-9 13 9-11 10"/>
+            <svg class="note-arrow" viewBox="0 0 128 138" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4c1 35 33 76 65 63 30-12 9-45-10-25-24 24 6 72 56 85"/>
+              <path d="M91 130q16-2 29-2l-13-24"/>
             </svg>
           </span>
         </a>
@@ -167,7 +177,8 @@
             <div class="project-body">
               <p class="meta-line"><span>Smart Online Institute</span><span>2025</span></p>
               <h3 id="edtech-title"><a href="/case/edtech/">Learning marketplace <svg class="icon" aria-hidden="true"><use href="/public/icons.svg#out"/></svg></a></h3>
-              <p class="project-summary">As the sole frontend engineer, I launched a course marketplace and instructor workspace in <strong>≈5 months</strong>.</p>
+              <p class="project-result"><strong>≈5 months</strong> to first release</p>
+              <p class="project-summary">As the sole frontend engineer, I built the course marketplace, booking system, and instructor workspace.</p>
               <p class="project-stack">Next.js · TypeScript · AWS S3 · Docker</p>
             </div>
           </article>
@@ -181,7 +192,8 @@
             <div class="project-body">
               <p class="meta-line"><span>Morizo Digital</span><span>2026–present</span></p>
               <h3 id="research-title"><a href="/case/research/">AI research workspace <svg class="icon" aria-hidden="true"><use href="/public/icons.svg#out"/></svg></a></h3>
-              <p class="project-summary">I brought source editing, PDF previews, and AI feedback into one workspace for scientists writing research papers.</p>
+              <p class="project-result"><strong>One editor</strong> for LaTeX and Typst</p>
+              <p class="project-summary">I put PDF previews and AI feedback beside the source so scientists can review a paper as they write.</p>
               <p class="project-stack">React · TypeScript · Monaco · PDF.js · Yjs</p>
             </div>
           </article>
@@ -195,7 +207,8 @@
             <div class="project-body">
               <p class="meta-line"><span>Smartway</span><span>2021–2024</span></p>
               <h3 id="smartway-title"><a href="/case/smartway/">Corporate travel platform <svg class="icon" aria-hidden="true"><use href="/public/icons.svg#out"/></svg></a></h3>
-              <p class="project-summary">I migrated the build to Vite and reworked cart updates. Builds ran <strong>≈10× faster</strong> and cart interactions were <strong>≈3× faster</strong>.</p>
+              <p class="project-result"><strong>≈10× faster</strong> builds</p>
+              <p class="project-summary">I moved the build from Webpack to Vite and reworked state updates to make cart interactions <strong>≈3× faster</strong>.</p>
               <p class="project-stack">React · TypeScript · Vite · React Native</p>
             </div>
           </article>
@@ -209,7 +222,8 @@
             <div class="project-body">
               <p class="meta-line"><span>Smartway</span><span>2025–2026</span></p>
               <h3 id="support-title"><a href="/case/support/">Real-time support <svg class="icon" aria-hidden="true"><use href="/public/icons.svg#out"/></svg></a></h3>
-              <p class="project-summary">I built a chat widget and ticket workspace. Long threads with over 1,000 messages now render <strong>70% faster</strong>.</p>
+              <p class="project-result"><strong>70% faster</strong> rendering in long chats</p>
+              <p class="project-summary">I built a chat widget and ticket workspace. Rendering only visible messages sped up threads with over 1,000 messages.</p>
               <p class="project-stack">Preact · TypeScript · Redux Toolkit · WebSocket</p>
             </div>
           </article>
@@ -277,7 +291,7 @@
     <div class="page-finale">
       <section class="site-contact section-shell" id="contact" aria-labelledby="contact-title" data-section>
         <div class="contact-intro">
-          <h2 id="contact-title">Let’s talk<svg class="icon smile" aria-hidden="true"><use href="/public/icons.svg#smile"/></svg></h2>
+          <h2 id="contact-title">Let’s talk</h2>
           <p>I’m open to full-time remote roles and long-term contracts. My hours overlap with Europe, and I can work through an EOR or a B2B agreement.</p>
           <div class="contact-email-row">
             <a href="mailto:danigoshin@gmail.com">danigoshin@gmail.com</a>

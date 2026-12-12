@@ -57,11 +57,14 @@ The December 2026 redesign uses a warm off-white background, ink typography, and
 
 - The sticky header links to Work, Experience, About, Résumé, and Get in touch. On small screens the résumé stays visible next to the menu control.
 - The introduction shows the role, openness to remote work, location, time zone, years of experience, and core technologies. View work jumps to the projects. Download résumé serves the Product Engineer PDF.
-- The computer illustration opens the 47-second intro. Watch intro in About opens the same video. The still is also part of the home link preview.
-- Selected work presents the four products as a grid or a compact list. The chosen view lasts for the browser tab. Each project opens its case study. The expand control opens the screenshot gallery.
+- The film projector opens the 47-second intro. Its lens lights up and its reels turn on hover or keyboard focus. Watch intro in About opens the same video. The projector also appears in the home link preview.
+- The reel positions in `script.js` and the counter and lens overlays use the coordinates of the 1536×1024 projector image. Keep the same crop in both image sizes. The still and the video link work without JavaScript.
+- Selected work presents the four products as a grid or a compact list. Each card highlights the main result or feature above the summary. The chosen view lasts for the browser tab. Each project opens its case study. The expand control opens the screenshot gallery.
+- Entries appear once as they scroll into view. Reduced motion keeps the reels stationary and skips the entrance and button animations.
 - Experience lists all five engagements, including the two periods at Smartway and the solo Germo-S build. The About section covers the technical stack, languages, and education.
 - The shared contact section has the engagement terms, email and copy control, both named résumé downloads, LinkedIn, and GitHub.
-- Both résumé pages share `cv/styles.css`. Their print layout remains two A4 pages per edition. Run `scripts/build-assets.sh --resumes-only` after print or text changes to refresh the downloads and the legacy Product-edition alias.
+- Both résumé pages use the site styles on screen and share `cv/styles.css`. The header switches roles and downloads the active edition. The typewriter downloads the same file. Each result links to the relevant job. Each edition has its own social preview.
+- Both PDFs contain two A4 pages. The print styles show full contact addresses, absolute case study links, and the D/I monogram. Run `scripts/build-assets.sh --resumes-only` after print or text changes to refresh the downloads and the legacy Product-edition alias.
 
 The voice is first-person, plain, and factual. Published outcomes describe the specific work measured. Build duration for Smart Online Institute refers to the first release. Morizo Digital has no numerical impact claim.
 

@@ -234,11 +234,10 @@
 .case-entry .case-entry-arrow { grid-area: arrow; justify-self: end; width: 28px; height: 28px; }
 .case-entry:hover .case-entry-arrow { color: var(--accent-ink); transform: translate(3px, -3px); }
 
-.error-page .case-index-hero { padding-block: var(--section-pad); display: flow-root; }
+.error-page .case-index-hero { padding-block: var(--section-pad); }
 .error-page h1 { font-size: clamp(52px, 5vw, 80px); max-width: 13ch; margin-top: 24px; }
 .error-page .case-deck { max-width: 44ch; }
 .error-page .button-row { margin-top: 36px; }
-.error-art { float: right; width: 43%; mix-blend-mode: multiply; margin: 24px 0 24px 24px; }
 
 @media (max-width: 900px) {
   .case-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -301,6 +300,4 @@
   .case-entry-date::before { margin-right: 7px; }
   .case-entry-copy .case-entry-stack { font-size: 12px; }
   .case-entry .case-entry-arrow { width: 22px; height: 22px; }
-  .error-page .case-index-hero { display: flex; flex-direction: column; }
-  .error-art { order: 2; float: none; width: 90%; margin: 36px auto 0; }
 }

@@ -105,6 +105,7 @@ fi
 
 chrome_to_file "$TMP_DIR/og-image@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-image@2x.png" "file://$ROOT/art/og-image.html"
 chrome_to_file "$TMP_DIR/og-cv@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-cv@2x.png" "file://$ROOT/art/og-cv.html"
+chrome_to_file "$TMP_DIR/og-cv-full-stack@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-cv-full-stack@2x.png" "file://$ROOT/art/og-cv-full-stack.html"
 chrome_to_file "$TMP_DIR/og-smartway@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-smartway@2x.png" "file://$ROOT/art/og-smartway.html"
 chrome_to_file "$TMP_DIR/linkedin-banner.png" 1 --window-size=3168,792 --screenshot="$TMP_DIR/linkedin-banner.png" "file://$ROOT/art/linkedin-banner.html"
 
@@ -122,6 +123,7 @@ rm -f \
 # PNG preserves the typography without adding JPEG compression artifacts.
 cp "$TMP_DIR/og-image@2x.png" "$ROOT/public/og-image-v2.png"
 cp "$TMP_DIR/og-cv@2x.png" "$ROOT/public/og-cv-v2.png"
+cp "$TMP_DIR/og-cv-full-stack@2x.png" "$ROOT/public/og-cv-full-stack.png"
 cp "$TMP_DIR/og-smartway@2x.png" "$ROOT/public/og-smartway.png"
 
 # Old direct links should show the same portfolio and résumé cards.
