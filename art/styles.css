@@ -1,86 +1,92 @@
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  width: var(--width);
-  height: var(--height);
-  overflow: hidden;
-  background: #f8f8f6;
-}
-
-.artboard {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.artwork {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* The LinkedIn artwork keeps its copy in a centered 4:1 band. */
-.artboard-banner .artwork {
-  object-position: 50% 50%;
-}
-
-.artboard-smartway {
-  position: relative;
-}
-
-.smartway-screenshot {
-  position: absolute;
-  top: 22%;
-  right: 4.8%;
-  width: 43.5%;
-  height: auto;
-  border: 1px solid #d8dad4;
-  border-radius: 8px;
-}
-
-/* Social previews use the typography, portrait and illustrations from the site. */
 @font-face {
   font-family: "Inter Variable";
   font-weight: 100 900;
   src: url("../public/fonts/InterVariable.woff2") format("woff2");
 }
-.portfolio-card {
-  padding: 0 72px;
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: var(--width);
+  height: var(--height);
+  margin: 0;
+  overflow: hidden;
+}
+
+.artboard {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
   background: #faf9f6;
   color: #1c1c1a;
-  font: 600 30px "Inter Variable", sans-serif;
-  letter-spacing: -.035em;
+  font: 580 33px/1.15 "Inter Variable", sans-serif;
+  letter-spacing: -.021em;
 }
-.portfolio-card header, .portfolio-card section {
-  display: flex;
-  align-items: center;
+
+h1 {
+  margin: 0 0 0 -.051em;
+  font-size: 120px;
+  font-weight: 615;
+  line-height: .94;
+  letter-spacing: -.029em;
+  white-space: nowrap;
 }
-.portfolio-card header { height: 136px; gap: 18px; border-bottom: 2px solid #deddd7; }
-.portfolio-card .portrait { display: flex; border-radius: 50%; overflow: hidden; }
-.portfolio-card .portrait img { transform: scale(1.38); transform-origin: 50% 35%; }
-.portfolio-card .domain { margin-left: auto; font-size: 24px; font-weight: 500; color: #484845; }
-.portfolio-card section { height: calc(100% - 136px); padding-bottom: 12px; }
-.portfolio-card h1 {
-  margin: 0 0 36px -.055em;
-  font-size: 115px;
-  font-weight: 620;
-  line-height: .96;
-  letter-spacing: -.04em;
+
+h1 span { color: #ff5b21; }
+p { margin: 0; color: #464643; font-weight: 480; }
+
+.handline {
+  position: relative;
+  font-size: 29px;
+  font-weight: 550;
 }
-.portfolio-card h1 span { color: #ff5b21; }
-.portfolio-card p { margin: 0; color: #484845; font-size: 29px; font-weight: 480; }
-.portfolio-card .projector { width: 622px; height: auto; margin: 0 -35px 0 auto; mix-blend-mode: multiply; filter: contrast(1.03); }
-.resume-card h1 { font-size: 105px; white-space: nowrap; }
-.resume-card .typewriter {
-  width: 593px;
+
+.handline::after {
+  content: "";
+  position: absolute;
+  top: 107%;
+  left: -1%;
+  width: 101%;
+  height: .49em;
+  background: url(underline.svg) center / 100% 100% no-repeat;
+}
+
+/* Blend the white studio sweep into the same paper as the portfolio. */
+.object {
+  position: absolute;
   height: auto;
-  margin: 0 -18px 0 auto;
   mix-blend-mode: multiply;
-  filter: contrast(1.03);
+  filter: contrast(1.055);
+}
+
+/* Keep the lower left clear for LinkedIn's separate profile photo. */
+.linkedin-cover .handline { position: absolute; top: 45px; left: 71px; font-size: 40px; }
+.linkedin-cover section { position: absolute; left: 585px; top: 60px; }
+.linkedin-cover h1 { font-size: 104px; }
+.linkedin-cover p { margin-top: 37px; word-spacing: .06em; }
+.linkedin-cover .object { width: 518px; right: 35px; top: 24px; }
+
+.social-card { padding: 58px 66px; }
+.social-card header { display: flex; align-items: center; gap: 20px; }
+.portrait { display: flex; border-radius: 50%; overflow: hidden; }
+.portrait img { transform: scale(1.36); transform-origin: 50% 35%; }
+.social-card .handline { margin: 0 0 13px auto; }
+.social-card section { position: absolute; top: 207px; left: 66px; }
+.social-card p { margin-top: 56px; }
+.social-card .projector { top: 140px; width: 642px; right: 44px; }
+.social-card .typewriter {
+  top: 152px;
+  width: 620px;
+  right: 48px;
   mask-image: linear-gradient(black 98.8%, transparent);
 }
+.social-card .keycaps { top: 156px; width: 639px; right: 40px; }
+.social-card .books { top: 204px; width: 485px; right: 47px; }
+.social-card .microscope { top: 159px; width: 628px; right: -9px; }
+.social-card .phone { top: 182px; width: 555px; right: 51px; }
+.social-card .airliner { top: 181px; width: 560px; right: 45px; }
+
+.long-title h1 { font-size: 102px; line-height: .99; }
+.long-title section { top: 222px; }
+.long-title p { margin-top: 64px; }

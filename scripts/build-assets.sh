@@ -103,11 +103,14 @@ if [ "${1:-}" = "--resumes-only" ]; then
   exit 0
 fi
 
-chrome_to_file "$TMP_DIR/og-image@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-image@2x.png" "file://$ROOT/art/og-image.html"
-chrome_to_file "$TMP_DIR/og-cv@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-cv@2x.png" "file://$ROOT/art/og-cv.html"
-chrome_to_file "$TMP_DIR/og-cv-full-stack@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-cv-full-stack@2x.png" "file://$ROOT/art/og-cv-full-stack.html"
-chrome_to_file "$TMP_DIR/og-smartway@2x.png" 2 --window-size=1200,630 --screenshot="$TMP_DIR/og-smartway@2x.png" "file://$ROOT/art/og-smartway.html"
-chrome_to_file "$TMP_DIR/linkedin-banner.png" 1 --window-size=3168,792 --screenshot="$TMP_DIR/linkedin-banner.png" "file://$ROOT/art/linkedin-banner.html"
+for BOARD in "$ROOT"/art/og-*.html; do
+  NAME=$(basename "$BOARD" .html)
+  chrome_to_file "$TMP_DIR/$NAME.png" 2 --window-size=1200,630 \
+    --screenshot="$TMP_DIR/$NAME.png" "file://$BOARD"
+done
+
+chrome_to_file "$TMP_DIR/linkedin-banner.png" 2 --window-size=1584,396 \
+  --screenshot="$TMP_DIR/linkedin-banner.png" "file://$ROOT/art/linkedin-banner.html"
 
 for HEADER in x-banner x-banner-dark; do
   sips --resampleWidth 1500 "$ROOT/art/generated/product-engineer-2026-11-26/$HEADER.png" \
@@ -119,16 +122,10 @@ rm -f \
   "$ROOT/public/og-cv.jpg" \
   "$ROOT/public/linkedin-banner.jpg"
 
-# Export the imagegen masters through the source boards at exact public sizes.
-# PNG preserves the typography without adding JPEG compression artifacts.
-cp "$TMP_DIR/og-image@2x.png" "$ROOT/public/og-image-v2.png"
-cp "$TMP_DIR/og-cv@2x.png" "$ROOT/public/og-cv-v2.png"
-cp "$TMP_DIR/og-cv-full-stack@2x.png" "$ROOT/public/og-cv-full-stack.png"
-cp "$TMP_DIR/og-smartway@2x.png" "$ROOT/public/og-smartway.png"
-
-# Old direct links should show the same portfolio and résumé cards.
-cp "$TMP_DIR/og-image@2x.png" "$ROOT/public/og-image.png"
-cp "$TMP_DIR/og-cv@2x.png" "$ROOT/public/og-cv.png"
+cp "$TMP_DIR"/og-*.png "$ROOT/public/"
+# Keep the versioned portfolio and résumé URLs in sync with their aliases.
+cp "$TMP_DIR/og-image.png" "$ROOT/public/og-image-v2.png"
+cp "$TMP_DIR/og-cv.png" "$ROOT/public/og-cv-v2.png"
 cp "$TMP_DIR/linkedin-banner.png" "$TMP_DIR/x-banner.png" "$TMP_DIR/x-banner-dark.png" "$ROOT/public/"
 
 rm -rf "$TMP_DIR"
