@@ -1,28 +1,51 @@
 WEBVTT
 
-00:00.000 --> 00:02.050
-A film reel spins. Six years in 36 seconds.
+00:00.000 --> 00:01.040
+A projector lights up.
 
-00:02.100 --> 00:06.180
+00:01.050 --> 00:04.250
 Danila Igoshin, Product Engineer.
 React, TypeScript, and Node.js.
 
-00:06.340 --> 00:12.430
-As Smart Online Institute’s sole frontend engineer,
-Danila built a learning marketplace. First release in about five months.
+00:04.250 --> 00:07.850
+A book opens onto Smart Online Institute’s
+course catalog.
 
-00:12.670 --> 00:18.820
-At Smartway, moving from Webpack to Vite made builds
-about ten times faster. Cart interactions were about three times faster.
+00:07.850 --> 00:12.160
+Danila was the sole frontend engineer.
+The first release took about five months.
 
-00:19.000 --> 00:24.130
-Smartway support threads with over a thousand messages
-rendered seventy percent faster.
+00:12.170 --> 00:15.880
+A plane flies past, revealing
+Smartway’s travel dashboard.
 
-00:24.270 --> 00:30.460
-At Morizo Digital, scientists write, preview PDFs,
-and ask AI for help in one workspace.
+00:15.880 --> 00:18.950
+Vite replaced Webpack.
+Builds ran about ten times faster.
 
-00:30.640 --> 00:35.950
-Danila is open to remote work.
+00:18.950 --> 00:21.120
+Cart interactions got about 3× faster.
+
+00:21.130 --> 00:25.330
+Smartway Support renders only the messages
+visible in the chat window.
+
+00:25.330 --> 00:27.950
+Threads with 1,000 or more messages
+render 70% faster.
+
+00:27.960 --> 00:31.660
+A microscope reveals Morizo Digital’s
+research workspace.
+
+00:31.660 --> 00:38.080
+Scientists can write in Typst, preview a PDF
+and ask AI for help in the same window.
+
+00:38.090 --> 00:41.450
+Three keys spell D slash I.
+Danila has six years of experience.
+
+00:41.450 --> 00:44.870
+danilaigoshin.com
 Email danigoshin@gmail.com.
